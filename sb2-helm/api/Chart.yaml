@@ -1,0 +1,4 @@
+apiVersion: v2
+name: grades-submission-api
+description: A Helm chart for deploying Grade Submission API (backend svc)
+version: 1.0.5

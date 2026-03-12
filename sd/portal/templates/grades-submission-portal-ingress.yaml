@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Values.microservice.name }}
+  namespace: {{ .Values.microservice.namespace}}
+spec:
+  ingressClassName: nginx #The ingress type that has been deployed by the external file
+  rules:
+  - http: #accepts requests from any host (usually we only serve a specific hostname/dns name)
+      paths:
+      - pathType: Prefix
+        path: "/" # all that starts with a /
+        backend:
+          service:
+            name: {{ .Values.microservice.name }}
+            port: 
+              number: {{ .Values.workload.port }}

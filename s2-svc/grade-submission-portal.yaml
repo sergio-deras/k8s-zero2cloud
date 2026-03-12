@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: grades-submission-portal
+  labels:
+    app.kubernetes.io/name: grades-submission-portal
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/instance: grades-submission-portal
+spec:
+  containers:
+    - name: grade-submission-portal
+      image: rslim087/kubernetes-course-grade-submission-portal
+      env:
+        - name: GRADE_SERVICE_HOST
+          value: grades-submission-api
+      resources:
+        requests:
+          memory: "128Mi"
+          cpu: "200m"
+        limits:
+          memory: "128Mi"
+      ports:
+        - containerPort: 5001

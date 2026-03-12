@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: grades-submission-portal
+  namespace: grades-submission
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: grades-submission-portal
+  ports:
+  - port: 5001
+    targetPort: 5001
+

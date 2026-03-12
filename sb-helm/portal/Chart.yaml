@@ -1,0 +1,5 @@
+apiVersion: v2
+name: grades-submission-portal
+description: A Helm chart for deploying Grade Submission Portal (frontend svc)
+version: 1.0.0
+

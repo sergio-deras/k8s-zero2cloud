@@ -1,0 +1,16 @@
+microservice:
+  name: grades-submission-portal
+  namespace: grades-submission
+  replicas: 1
+
+workload:
+  image: rslim087/kubernetes-course-grade-submission-portal
+  port: 5001
+  livenessDelay: 15
+  resources:
+    memory: "128Mi"
+    cpu: "128m"
+
+env:
+  GRADE_SERVICE_HOST: grades-submission-api
+

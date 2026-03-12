@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grades-submission-api
+  namespace: grades-submission
+data:
+  MONGODB_HOST: mongodb
+  MONGODB_PORT: '27017'
+
